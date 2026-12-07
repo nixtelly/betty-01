@@ -42,6 +42,162 @@
 <h2>Feed The Shark</h2>
 <p>DISCLAIMER: I did use AI to help me double check my code. It is kind of fixed, I got the game functioning but I have no idea how to upload it properly. </p>
 </div>
+<br>
+Here's the code:
+<pre>
+var ballx = 300; // width/2 ?
+var bally = 300;
+var ballSize = 40;
+var score = 0;
+var img1, img2, beginImg;
+var c; // our text color as a variable, set in setup
+var gameState = "begin";
+
+function preload() {
+
+  img1 = loadImage('https://nixtelly.github.io/betty-01/FeedTheShark/bluegill.png');
+  img2 = loadImage('https://nixtelly.github.io/betty-01/FeedTheShark/sharkboy.png'); 
+  beginImg = loadImage('https://nixtelly.github.io/betty-01/FeedTheShark/oceanbackground.png');
+}
+
+function setup() {
+  createCanvas(600, 600);
+  let c = color(200, 100, 100); // text color
+  fill(c);
+  textAlign(CENTER);
+  textSize(20);
+
+  noCursor();
+} // end of setup
+
+
+function draw() {
+
+  background(beginImg);
+
+  if (gameState == "begin") {
+    beginGame();
+  }
+
+  if (gameState == "L1") {
+    levelOne();
+  }
+
+  if (gameState == "L2") {
+    levelTwo();
+  }
+
+  if (gameState == "L3") {
+    levelThree();
+  }
+
+  if (gameState == "Win") {
+    win();
+  }
+
+  if (gameState != "begin" && gameState != "Win") {
+    text(("Score: " + score), width / 2, 40);
+  }
+
+  // Shark follows the mouse
+  image(img2, mouseX, mouseY, 100, 100);
+
+} // end of draw
+
+
+function beginGame() {
+  fill(255);
+  textSize(30);
+  text("Feed The Shark!", width / 2, height / 2 - 30);
+
+  textSize(20);
+  text("Click to begin", width / 2, height / 2 + 20);
+
+  if (mouseIsPressed === true) {
+    gameState = "L1";
+  } // end if
+} // end of beginGame
+
+
+function levelOne() {
+
+  fill(255);
+  text("level 1", width / 2, height - 20);
+
+  var distToBall = dist(ballx, bally, mouseX, mouseY);
+
+  if (distToBall < ballSize / 2) {
+    ballx = random(width - 5);
+    bally = random(height - 5);
+    score = score + 1;
+  } // end if
+
+  if (score >= 10) {
+    gameState = "L2";
+  }
+line(ballx, bally, mouseX, mouseY);
+  image(img1, ballx, bally, ballSize, ballSize);
+
+} // end of level 1
+
+
+function levelTwo() {
+
+  fill(255);
+  text("level 2", width / 2, height - 20);
+
+  var distToBall = dist(ballx, bally, mouseX, mouseY);
+
+  if (distToBall < ballSize / 2) {
+    ballx = random(width - 5);
+    bally = random(height - 5);
+    score = score + 1;
+  } // end if
+
+  if (score >= 20) {
+    gameState = "L3";
+  }
+
+  image(img1, ballx, bally, ballSize, ballSize);
+
+} // end of level 2
+
+
+function levelThree() {
+
+  fill(255);
+  text("level 3", width / 2, height - 20);
+
+  var distToBall = dist(ballx, bally, mouseX, mouseY);
+
+  if (distToBall < ballSize / 2) {
+    ballx = random(width - 5);
+    bally = random(height - 5);
+    score = score + 1;
+    ballSize = ballSize - 1;
+  } // end if
+
+  if (score >= 25) {
+    gameState = "Win";
+  }
+
+  image(img1, ballx, bally, ballSize, ballSize);
+
+} // end level 3
+
+
+function win() {
+  fill(255);
+  textSize(40);
+  text("You Won!", width / 2, height / 2);
+
+  textSize(20);
+  text("Final Score: " + score, width / 2, height / 2 + 50);
+}
+</pre>
+</div>
+</body>
+
 
 </body>
 </html>
