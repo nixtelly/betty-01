@@ -1,50 +1,78 @@
 <!DOCTYPE html>
-<html>
-<body>
+<html lang="en">
+
 <head>
-<title>About Me | Betty Cao </title>
-<!-- Latest compiled and minified CSS -->
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- jQuery library -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <title>Feed The Shark | Betty Cao</title>
 
-<!-- Latest compiled JavaScript -->
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+  <style>
+    .iframe-container {
+      text-align: center;
+    }
+
+    iframe {
+      width: 620px;
+      height: 650px;
+      border: none;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      text-align: left;
+    }
+  </style>
 </head>
+
+<body>
 
 <nav class="navbar navbar-inverse">
   <div class="container-fluid">
     <div class="navbar-header">
       <a class="navbar-brand" href="index.html">Home</a>
     </div>
+
     <ul class="nav navbar-nav">
       <li><a href="#">Net Art</a></li>
       <li><a href="mashup.html">Meme Mashup</a></li>
       <li><a href="glitch art.html">Glitch</a></li>
       <li><a href="Aboutme.html">About Me</a></li>
-	  <li><a href="minecraft3d.html">MC Model</a></li>
-	  <li class="active"><a href="FeedTheShark.html">Feed The Shark</a></li>
+      <li><a href="minecraft3d.html">MC Model</a></li>
+      <li class="active">
+        <a href="FeedTheShark.html">Feed The Shark</a>
+      </li>
     </ul>
   </div>
 </nav>
 
-<div class="mt-4 p-5">
-<h1 style="text-align: center;">Feed The Shark!</h1>
-<div class="iframe-container">
-<iframe src="FeedTheShark/index.html" title="FeedTheShark"></iframe>
-</div>
-<br>
-</p>
-</div>
+<div class="container">
+  <h1 style="text-align: center;">Feed The Shark!</h1>
 
-<div class="container-fluid">
-<h2>Feed The Shark</h2>
-<p>DISCLAIMER: I did use AI to help me double check my code. It is kind of fixed, I got the game functioning but I have no idea how to upload it properly. </p>
-</div>
-<br>
-Here's the code:
-<pre>
+  <div class="iframe-container">
+    <iframe
+      src="./FeedTheShark/index.html"
+      title="Feed The Shark">
+    </iframe>
+  </div>
+
+  <h2>Feed The Shark</h2>
+
+  <p>
+    DISCLAIMER: I did use AI to help me double-check my code. It is kind of
+    fixed. I got the game functioning, but I have no idea how to upload it properly.
+  </p>
+
+  <h3>Here's the code:</h3>
+
+  <pre>
 var ballx = 300; // width/2 ?
 var bally = 300;
 var ballSize = 40;
@@ -194,10 +222,8 @@ function win() {
   textSize(20);
   text("Final Score: " + score, width / 2, height / 2 + 50);
 }
-</pre>
+  </pre>
 </div>
-</body>
-
 
 </body>
 </html>
