@@ -15,19 +15,19 @@
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 
   <style>
-    .iframe-container {
-      text-align: center;
-    }
-
     iframe {
+      display: block;
       width: 620px;
       height: 650px;
+      margin: auto;
       border: none;
     }
 
-    pre {
-      white-space: pre-wrap;
-      text-align: left;
+    textarea {
+      width: 100%;
+      height: 700px;
+      font-family: monospace;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -54,53 +54,48 @@
 </nav>
 
 <div class="container">
+
   <h1 style="text-align: center;">Feed The Shark!</h1>
 
-  <div class="iframe-container">
-    <iframe
-      src="./FeedTheShark/index.html"
-      title="Feed The Shark">
-    </iframe>
-  </div>
+  <iframe
+    src="FeedTheShark/index.html"
+    title="Feed The Shark">
+  </iframe>
 
   <h2>Feed The Shark</h2>
 
   <p>
-    DISCLAIMER: I did use AI to help me double-check my code. It is kind of
-    fixed. I got the game functioning, but I have no idea how to upload it properly.
+    DISCLAIMER: I did use AI to help me double-check my code. I got the game
+    functioning, but I have no idea how to upload it properly.
   </p>
 
   <h3>Here's the code:</h3>
 
   <pre>
-var ballx = 300; // width/2 ?
+var ballx = 300;
 var bally = 300;
 var ballSize = 40;
 var score = 0;
 var img1, img2, beginImg;
-var c; // our text color as a variable, set in setup
+var c;
 var gameState = "begin";
 
 function preload() {
-
-  img1 = loadImage('https://nixtelly.github.io/betty-01/FeedTheShark/bluegill.png');
-  img2 = loadImage('https://nixtelly.github.io/betty-01/FeedTheShark/sharkboy.png'); 
-  beginImg = loadImage('https://nixtelly.github.io/betty-01/FeedTheShark/oceanbackground.png');
+  img1 = loadImage("https://nixtelly.github.io/betty-01/FeedTheShark/bluegill.png");
+  img2 = loadImage("https://nixtelly.github.io/betty-01/FeedTheShark/sharkboy.png");
+  beginImg = loadImage("https://nixtelly.github.io/betty-01/FeedTheShark/oceanbackground.png");
 }
 
 function setup() {
   createCanvas(600, 600);
-  let c = color(200, 100, 100); // text color
+  c = color(200, 100, 100);
   fill(c);
   textAlign(CENTER);
   textSize(20);
-
   noCursor();
-} // end of setup
-
+}
 
 function draw() {
-
   background(beginImg);
 
   if (gameState == "begin") {
@@ -124,14 +119,11 @@ function draw() {
   }
 
   if (gameState != "begin" && gameState != "Win") {
-    text(("Score: " + score), width / 2, 40);
+    text("Score: " + score, width / 2, 40);
   }
 
-  // Shark follows the mouse
   image(img2, mouseX, mouseY, 100, 100);
-
-} // end of draw
-
+}
 
 function beginGame() {
   fill(255);
@@ -143,14 +135,12 @@ function beginGame() {
 
   if (mouseIsPressed === true) {
     gameState = "L1";
-  } // end if
-} // end of beginGame
-
+  }
+}
 
 function levelOne() {
-
   fill(255);
-  text("level 1", width / 2, height - 20);
+  text("Level 1", width / 2, height - 20);
 
   var distToBall = dist(ballx, bally, mouseX, mouseY);
 
@@ -158,21 +148,19 @@ function levelOne() {
     ballx = random(width - 5);
     bally = random(height - 5);
     score = score + 1;
-  } // end if
+  }
 
   if (score >= 10) {
     gameState = "L2";
   }
-line(ballx, bally, mouseX, mouseY);
+
+  line(ballx, bally, mouseX, mouseY);
   image(img1, ballx, bally, ballSize, ballSize);
-
-} // end of level 1
-
+}
 
 function levelTwo() {
-
   fill(255);
-  text("level 2", width / 2, height - 20);
+  text("Level 2", width / 2, height - 20);
 
   var distToBall = dist(ballx, bally, mouseX, mouseY);
 
@@ -180,21 +168,18 @@ function levelTwo() {
     ballx = random(width - 5);
     bally = random(height - 5);
     score = score + 1;
-  } // end if
+  }
 
   if (score >= 20) {
     gameState = "L3";
   }
 
   image(img1, ballx, bally, ballSize, ballSize);
-
-} // end of level 2
-
+}
 
 function levelThree() {
-
   fill(255);
-  text("level 3", width / 2, height - 20);
+  text("Level 3", width / 2, height - 20);
 
   var distToBall = dist(ballx, bally, mouseX, mouseY);
 
@@ -203,16 +188,14 @@ function levelThree() {
     bally = random(height - 5);
     score = score + 1;
     ballSize = ballSize - 1;
-  } // end if
+  }
 
   if (score >= 25) {
     gameState = "Win";
   }
 
   image(img1, ballx, bally, ballSize, ballSize);
-
-} // end level 3
-
+}
 
 function win() {
   fill(255);
@@ -223,6 +206,7 @@ function win() {
   text("Final Score: " + score, width / 2, height / 2 + 50);
 }
   </pre>
+
 </div>
 
 </body>
